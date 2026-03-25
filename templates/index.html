@@ -1,0 +1,75 @@
+﻿{% extends "base.html" %}
+
+{% block styles %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+{% endblock %}
+
+{% block content %}
+<h1>Dapaz Confeitaria</h1>
+
+<!-- Carrossel Principal de Produtos -->
+<div class="slider-container">
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+      <div class="swiper-slide">
+        <img src="{{ url_for('static', filename='img/cp.png') }}" alt="Tags" class="swiper-image">
+        <div class="expo-content">Bolo Personalizados</div>
+      </div>
+      <div class="swiper-slide">
+        <img src="{{ url_for('static', filename='img/bolo7.jpg') }}" alt="Topo de Bolo" class="swiper-image">
+        <div class="expo-content">Topo de Bolo Personalizado</div>
+      </div>
+      <div class="swiper-slide">
+        <img src="{{ url_for('static', filename='img/carol.png') }}" alt="Topo de Bolo" class="swiper-image">
+        <div class="expo-content">Dapaz Confeitaria </div>
+      </div>
+      <div class="swiper-slide">
+        <img src="{{ url_for('static', filename='img/sti.jpg') }}" alt="Topo de Bolo" class="swiper-image">
+        <div class="expo-content">Personalizados</div>
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+</div>
+
+<div class="nossas-paginas">
+  <h2>Nossas Páginas</h2>
+  <!-- ...restante do conteúdo... -->
+</div>
+
+<div class="grid-paginas">
+  <div class="pagina-item">
+    <img src="{{ url_for('static', filename='img/bolo7.jpg') }}" alt="Bolos e Sabores">
+    <h3>Bolos e Sabores</h3>
+    <p>Descubra uma variedade incrível de bolos e sabores que vão te surpreender!</p>
+    <a href="{{ url_for('bolos') }}" class="btn-veja-mais">Veja mais</a>
+  </div>
+  <div class="pagina-item">
+    <img src="{{ url_for('static', filename='img/perso.png') }}" alt="Personalizados">
+    <h3>Personalizados</h3>
+    <p>Tornamos seus sonhos em realidade com bolos e doces personalizados para cada ocasião.</p>
+    <a href="{{ url_for('personalizados') }}" class="btn-veja-mais">Veja mais</a>
+  </div>
+  <div class="pagina-item">
+    <img src="{{ url_for('static', filename='img/carol.png') }}" alt="Sobre Nós">
+    <h3>Sobre Nós</h3>
+    <p>Conheça a história e a paixão por trás da DaPaz Confeitaria.</p>
+    <a href="{{ url_for('sobre') }}" class="btn-veja-mais">Veja mais</a>
+  </div>
+  <div class="pagina-item">
+    <img src="{{ url_for('static', filename='img/dapaz.png') }}" alt="Contato">
+    <h3>Contato</h3>
+    <p>Entre em contato conosco para encomendas, dúvidas ou sugestões.</p>
+    <a href="{{ url_for('contato') }}" class="btn-veja-mais">Veja mais</a>
+  </div>
+</div>
+{% endblock %}
+
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ url_for('static', filename='js/index.js') }}"></script>
+  {% endblock %}
