@@ -38,6 +38,32 @@
   text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Adiciona uma sombra */
 }
 
+/* Título neon personalizado para seção de personalizados */
+.neon-titulo-personalizados {
+  font-size: 2.1rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(90deg, #ff00cc, #3333ff, #00ffea, #fffb00, #ff00cc);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: neon-move 5s linear infinite;
+  text-shadow:
+    0 0 8px #fff,
+    0 0 16px #ff00cc,
+    0 0 24px #00ffea,
+    0 0 32px #fffb00;
+  margin-bottom: 10px;
+  margin-top: 0;
+}
+
+@keyframes neon-move {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 /* Grade de bolos */
 .bolos-grid {
   display: grid;
