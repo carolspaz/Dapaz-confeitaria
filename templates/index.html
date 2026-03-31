@@ -2,31 +2,39 @@
 
 {% block styles %}
   {{ super() }}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
 {% endblock %}
 
 {% block content %}
-<h1>Dapaz Confeitaria</h1>
+<h1 class="main-title">Dapaz Confeitaria</h1>
 
-<!-- Carrossel Principal de Produtos -->
 <div class="slider-container">
   <div class="swiper mySwiper">
     <div class="swiper-wrapper">
       <div class="swiper-slide">
-        <img src="{{ url_for('static', filename='img/cp.png') }}" alt="Tags" class="swiper-image">
-        <div class="expo-content">Bolo Personalizados</div>
+        <div class="slide-content">
+          <div class="image-wrapper">
+            <img src="{{ url_for('static', filename='img/bolo7.jpg') }}" alt="Topo de Bolo" class="swiper-image">
+          </div>
+          <div class="expo-content">Topo de Bolo Personalizado</div>
+        </div>
       </div>
       <div class="swiper-slide">
-        <img src="{{ url_for('static', filename='img/bolo7.jpg') }}" alt="Topo de Bolo" class="swiper-image">
-        <div class="expo-content">Topo de Bolo Personalizado</div>
+        <div class="slide-content">
+          <div class="image-wrapper">
+            <img src="{{ url_for('static', filename='img/cp.png') }}" alt="Bolo Personalizado" class="swiper-image">
+          </div>
+          <div class="expo-content">Bolos Personalizados</div>
+        </div>
       </div>
       <div class="swiper-slide">
-        <img src="{{ url_for('static', filename='img/carol.png') }}" alt="Topo de Bolo" class="swiper-image">
-        <div class="expo-content">Dapaz Confeitaria </div>
-      </div>
-      <div class="swiper-slide">
-        <img src="{{ url_for('static', filename='img/sti.jpg') }}" alt="Topo de Bolo" class="swiper-image">
-        <div class="expo-content">Personalizados</div>
+        <div class="slide-content">
+          <div class="image-wrapper">
+            <img src="{{ url_for('static', filename='img/sti.jpg') }}" alt="Doces Personalizados" class="swiper-image">
+          </div>
+          <div class="expo-content">Doces para Festas</div>
+        </div>
       </div>
     </div>
     <div class="swiper-pagination"></div>
@@ -35,41 +43,69 @@
   </div>
 </div>
 
+<section id="party-calc-section">
+  <h2 style="text-align:center; color:#be8dbe; margin-bottom:18px;">Calculadora de Festa</h2>
+  <form id="partyCalcForm" style="display:flex; flex-direction:column; gap:16px;">
+    <label for="convidados">Convidados:</label>
+    <input type="number" id="convidados" name="convidados" min="1" required style="padding:8px; border-radius:6px; border:1px solid #e6c0f1;">
+    
+    <label for="tipo">Tipo de Festa:</label>
+    <select id="tipo" name="tipo" style="padding:8px; border-radius:6px; border:1px solid #e6c0f1;">
+      <option value="infantil">Infantil</option>
+      <option value="adulto">Adulto</option>
+    </select>
+
+    <label style="display:flex; align-items:center; gap:8px;">
+      <input type="checkbox" id="personalizar" name="personalizar"> Desejo personalizar (Silhouette)
+    </label>
+    <button type="submit" class="glow-on-hover" style="width: 100%; height: 50px;">Calcular Sugestão</button>
+  </form>
+  
+  <div id="partyCalcResult"></div>
+  
+  <a id="partyCalcWhatsAppBtn" href="#" target="_blank">
+    <img src="{{ url_for('static', filename='img/zap.png') }}" alt="WhatsApp"> Enviar orçamento pelo WhatsApp
+  </a>
+</section>
+
 <div class="nossas-paginas">
   <h2>Nossas Páginas</h2>
-  <!-- ...restante do conteúdo... -->
 </div>
 
 <div class="grid-paginas">
   <div class="pagina-item">
-    <img src="{{ url_for('static', filename='img/bolo7.jpg') }}" alt="Bolos e Sabores">
+    <div class="grid-image-wrapper">
+      <img src="{{ url_for('static', filename='img/bolo7.jpg') }}" alt="Bolos e Sabores">
+    </div>
     <h3>Bolos e Sabores</h3>
-    <p>Descubra uma variedade incrível de bolos e sabores que vão te surpreender!</p>
+    <p>Variedade incrível de bolos e sabores!</p>
     <a href="{{ url_for('bolos') }}" class="btn-veja-mais">Veja mais</a>
   </div>
+  
   <div class="pagina-item">
-    <img src="{{ url_for('static', filename='img/perso.png') }}" alt="Personalizados">
-    <h3>Personalizados</h3>
-    <p>Tornamos seus sonhos em realidade com bolos e doces personalizados para cada ocasião.</p>
-    <a href="{{ url_for('personalizados') }}" class="btn-veja-mais">Veja mais</a>
-  </div>
-  <div class="pagina-item">
-    <img src="{{ url_for('static', filename='img/carol.png') }}" alt="Sobre Nós">
+    <div class="grid-image-wrapper">
+      <img src="{{ url_for('static', filename='img/carol.png') }}" alt="Sobre Nós">
+    </div>
     <h3>Sobre Nós</h3>
-    <p>Conheça a história e a paixão por trás da DaPaz Confeitaria.</p>
+    <p>A paixão por trás da DaPaz Confeitaria.</p>
     <a href="{{ url_for('sobre') }}" class="btn-veja-mais">Veja mais</a>
   </div>
+  
   <div class="pagina-item">
-    <img src="{{ url_for('static', filename='img/dapaz.png') }}" alt="Contato">
+    <div class="grid-image-wrapper">
+      <img src="{{ url_for('static', filename='img/dapaz.png') }}" alt="Contato">
+    </div>
     <h3>Contato</h3>
-    <p>Entre em contato conosco para encomendas, dúvidas ou sugestões.</p>
+    <p>Fale conosco para encomendas ou dúvidas.</p>
     <a href="{{ url_for('contato') }}" class="btn-veja-mais">Veja mais</a>
   </div>
 </div>
 {% endblock %}
 
-
 {% block scripts %}
   {{ super() }}
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script src="{{ url_for('static', filename='js/index.js') }}"></script>
-  {% endblock %}
+  <script src="{{ url_for('static', filename='js/party-calc.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/carol-chat.js') }}"></script>
+{% endblock %}

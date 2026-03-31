@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@latest/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/carol-chat.css') }}" />
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
     {% block styles %}
@@ -27,7 +28,6 @@
         <nav>
             <a href="{{ url_for('index') }}" {% if active_page == 'index' %}class="active"{% endif %}>Início</a>
             <a href="{{ url_for('bolos') }}" {% if active_page == 'bolos' %}class="active"{% endif %}>Bolos/sabores</a>
-            <a href="{{ url_for('personalizados') }}" {% if active_page == 'personalizados' %}class="active"{% endif %}>Personalizados</a>
             <a href="{{ url_for('sobre') }}" {% if active_page == 'sobre' %}class="active"{% endif %}>Sobre Nós</a>
             <a href="{{ url_for('contato') }}" {% if active_page == 'contato' %}class="active"{% endif %}>Contato</a>
         </nav>

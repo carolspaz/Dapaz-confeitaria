@@ -1,0 +1,111 @@
+/* carol-chat.css - Estilo moderno para chat flutuante Carol */
+#carol-chat-fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #f7b2d9 60%, #be8dbe 100%);
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(190, 141, 190, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10000;
+  transition: box-shadow 0.2s;
+}
+#carol-chat-fab:hover {
+  box-shadow: 0 8px 24px rgba(190, 141, 190, 0.35);
+}
+#carol-chat-fab svg {
+  width: 32px;
+  height: 32px;
+  fill: #fff;
+}
+#carol-chat-box {
+  position: fixed;
+  bottom: 100px;
+  right: 30px;
+  width: 340px;
+  max-width: 95vw;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(190, 141, 190, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 10001;
+  animation: carolChatFadeIn 0.4s;
+}
+@keyframes carolChatFadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#carol-chat-header {
+  background: linear-gradient(90deg, #f7b2d9 60%, #be8dbe 100%);
+  color: #fff;
+  padding: 14px 18px;
+  font-weight: bold;
+  font-size: 1.1em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#carol-chat-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.3em;
+  cursor: pointer;
+  margin-left: 10px;
+}
+#carol-messages {
+  flex: 1;
+  padding: 14px 18px;
+  overflow-y: auto;
+  background: #f9f6fb;
+  font-size: 1em;
+}
+.carol-msg {
+  margin: 8px 0;
+  padding: 8px 14px;
+  border-radius: 16px;
+  max-width: 80%;
+  word-break: break-word;
+  display: inline-block;
+}
+.carol-msg.user {
+  background: #e498dd;
+  color: #fff;
+  align-self: flex-end;
+  margin-left: auto;
+}
+.carol-msg.bot {
+  background: #fff;
+  color: #b23a48;
+  border: 1px solid #f7b2d9;
+  align-self: flex-start;
+  margin-right: auto;
+}
+#carol-chat-input {
+  border: none;
+  border-top: 1px solid #eee;
+  padding: 14px 18px;
+  font-size: 1em;
+  outline: none;
+  width: 100%;
+  background: #fff;
+}
+@media (max-width: 600px) {
+  #carol-chat-box {
+    right: 2vw;
+    bottom: 80px;
+    width: 98vw;
+    border-radius: 10px;
+  }
+  #carol-chat-fab {
+    right: 2vw;
+    bottom: 20px;
+  }
+}
