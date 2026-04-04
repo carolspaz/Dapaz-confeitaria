@@ -6,22 +6,21 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
 {% endblock %}
 
+
 {% block content %}
   <main class="bolos-container" id="bolos-conteudo" tabindex="-1" aria-live="polite">
-    <h2 class="titulo-animado" aria-label="Título Bolos e Sabores">
-      Bolos &amp; Sabores
-    </h2>
-
-
+    <!-- TÍTULO PRINCIPAL -->
+    <h2 class="titulo-animado" aria-label="Título Bolos e Sabores">Bolos &amp; Sabores</h2>
+    <!-- FILTROS DE CATEGORIA -->
     <div class="categorias" role="list" aria-label="Filtros de categorias de bolos">
       <button class="categoria-btn active" data-categoria="todos" role="listitem" aria-pressed="true">Todos</button>
       <button class="categoria-btn" data-categoria="tradicionais" role="listitem" aria-pressed="false">Tradicionais</button>
       <button class="categoria-btn" data-categoria="especiais" role="listitem" aria-pressed="false">Especiais</button>
       <button class="categoria-btn" data-categoria="festas" role="listitem" aria-pressed="false">Festas</button>
     </div>
-
+    <!-- GRADE DE PRODUTOS -->
     <section class="bolos-grid" aria-label="Lista de bolos">
-      <!-- Bolos Tradicionais -->
+      <!-- Bolo Tradicional -->
       <article class="bolo-card" data-categoria="tradicionais" tabindex="0">
         <div class="bolo-imagem">
           <img src="{{ url_for('static', filename='img/bolo7.jpg') }}" alt="Massa tradicional chocolate e branca" loading="lazy" />
@@ -40,10 +39,10 @@
           >Ver Mais</button>
         </div>
       </article>
-      <!-- Bolos Especiais -->
+      <!-- Bolo Especial -->
       <article class="bolo-card" data-categoria="especiais" tabindex="0">
         <div class="bolo-imagem">
-          <img src="{{ url_for('static', filename='img/cp.png') }}" alt="Bolo de Morango " loading="lazy" />
+          <img src="{{ url_for('static', filename='img/cp.png') }}" alt="Bolo de Morango" loading="lazy" />
         </div>
         <div class="bolo-info">
           <h3>Recheios Especiais</h3>
@@ -55,11 +54,12 @@
             data-imagem="{{ url_for('static', filename='img/cp.png') }}"
             data-titulo="Recheios Especiais"
             data-descricao="Recheios tradicionais e especiais."
-            data-sabores="Chocolate goumert,paçoca,mousse, creme belga,sensação,beijinho,chocolate branco, prestígio, doce de leite,Ninho com nutella, red velvet."
+            data-sabores="Chocolate gourmet, paçoca, mousse, creme belga, sensação, beijinho, chocolate branco, prestígio, doce de leite, Ninho com nutella, red velvet."
             data-preco="A partir de R$ 75,00"
           >Ver Mais</button>
         </div>
       </article>
+      <!-- Bolo Red Velvet -->
       <article class="bolo-card" data-categoria="especiais" tabindex="0">
         <div class="bolo-imagem">
           <img src="{{ url_for('static', filename='img/red.png') }}" alt="Bolo Red Velvet com cream cheese" loading="lazy" />
@@ -78,7 +78,7 @@
           >Ver Mais</button>
         </div>
       </article>
-      <!-- Bolos de Festa -->
+      <!-- Bolo de Festa -->
       <article class="bolo-card" data-categoria="festas" tabindex="0">
         <div class="bolo-imagem">
           <img src="{{ url_for('static', filename='img/bolo4.jpg') }}" alt="Bolo personalizado aniversário com tema" loading="lazy" />
@@ -96,12 +96,12 @@
             data-preco="Consultar valores"
           >Ver Mais</button>
         </div>
-            <!-- Modais -->
+      </article>
+    </section>
+    <!-- MODAL DE DETALHES -->
     <div id="bolo-modal" class="modal" aria-modal="true" role="dialog" aria-labelledby="modal-titulo" aria-describedby="modal-descricao" hidden>
       <div class="modal-content">
-        <button class="modal-close" aria-label="Fechar">
-          &times;
-        </button>
+        <button class="modal-close" aria-label="Fechar">&times;</button>
         <h2 id="modal-titulo"></h2>
         <img id="modal-imagem" src="" alt="" />
         <p id="modal-descricao"></p>
@@ -109,37 +109,38 @@
         <p id="modal-preco"></p>
       </div>
     </div>
-      </article>
-    <!-- Portfólio de Personalizados (Carrossel) no final -->
-    <div style="width:100%; text-align:center;">
-      <h2 class="neon-titulo-personalizados" style="margin: 60px 0 18px 0;">Personalizados Exclusivos & Neon</h2>
-    </div>
-    <section id="portfolio-personalizados" style="margin: 0 auto 0 auto; max-width: 500px; background: #fff; border-radius: 12px; box-shadow: 0 2px 12px #e6c0f1; padding: 18px 10px;">
-      <h3 style="color:#be8dbe; text-align:center; margin-bottom:12px;">Veja nossos personalizados para festas!</h3>
-      <div class="slider-container" style="max-width: 400px; margin: 0 auto;">
-        <div id="personalizados-fade" style="position:relative; width:100%; height:320px;">
-          <img src="{{ url_for('static', filename='img/bolo7.jpg') }}" alt="Topo de Bolo 1" class="fade-img" style="position:absolute; width:100%; height:320px; object-fit:contain; opacity:1; transition:opacity 1s;">
-          <img src="{{ url_for('static', filename='img/cp.png') }}" alt="Personalizado 2" class="fade-img" style="position:absolute; width:100%; height:320px; object-fit:contain; opacity:0; transition:opacity 1s;">
-          <img src="{{ url_for('static', filename='img/sti.jpg') }}" alt="Personalizado 3" class="fade-img" style="position:absolute; width:100%; height:320px; object-fit:contain; opacity:0; transition:opacity 1s;">
-        </div>
-        <div style="text-align:center; margin-top:10px;">
-          </a>
+    <!-- SEÇÃO INDEPENDENTE DE PERSONALIZADOS (FINAL DA PÁGINA) -->
+    <section id="personalizados-section" style="width:100%; margin-top:60px; margin-bottom:40px; display:block;">
+      <div style="width:100%; text-align:center;">
+        <h2 class="neon-titulo-personalizados" style="margin:0;">Personalizados Exclusivos & Neon</h2>
+      </div>
+      <h3 class="personalizados-frase">Veja nossos personalizados para festas!</h3>
+      <div class="personalizados-slider-container">
+        <div id="personalizados-fade">
+          <img src="{{ url_for('static', filename='img/bolo7.jpg') }}" alt="Topo de Bolo 1" class="fade-img fade-img-active">
+          <img src="{{ url_for('static', filename='img/cp.png') }}" alt="Personalizado 2" class="fade-img">
+          <img src="{{ url_for('static', filename='img/sti.jpg') }}" alt="Personalizado 3" class="fade-img">
         </div>
       </div>
     </section>
+  </main>
 {% endblock %}
 
 {% block scripts %}
   <script>
     document.addEventListener("DOMContentLoaded", function() {
-      // Animação fade simples para personalizados
+      // Carrossel de fotos (Fade)
       const imgs = document.querySelectorAll('#personalizados-fade .fade-img');
       let idx = 0;
-      setInterval(() => {
-        imgs.forEach((img, i) => img.style.opacity = (i === idx ? '1' : '0'));
-        idx = (idx + 1) % imgs.length;
-      }, 2500);
+      if (imgs.length > 0) {
+        imgs[0].classList.add('fade-img-active');
+        setInterval(() => {
+          imgs.forEach((img, i) => {
+            img.classList.toggle('fade-img-active', i === idx);
+          });
+          idx = (idx + 1) % imgs.length;
+        }, 3000);
+      }
     });
   </script>
 {% endblock %}
-
