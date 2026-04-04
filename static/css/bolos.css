@@ -398,3 +398,59 @@
     width: 80%;
   }
 }
+/* Centralização do Título Neon */
+.neon-titulo-container {
+    width: 100%;
+    text-align: center; /* Centraliza o que estiver dentro */
+    margin-top: 60px;
+    margin-bottom: 10px;
+}
+
+.neon-titulo-personalizados {
+    display: inline-block; /* Importante para o text-align: center do pai funcionar */
+    font-size: 2.1rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #fff;
+    background: linear-gradient(90deg, #ff00cc, #3333ff, #00ffea, #fffb00, #ff00cc);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: neon-move 5s linear infinite;
+    text-shadow: 0 0 8px #fff, 0 0 16px #ff00cc, 0 0 24px #00ffea, 0 0 32px #fffb00;
+    margin-bottom: 10px;
+    margin-top: 0;
+}
+
+/* Centralização da Frase H3 e do Box Branco */
+#portfolio-personalizados {
+    display: block;
+    margin: 20px auto 50px auto; /* O 'auto' nas laterais centraliza o box na página */
+    max-width: 500px; /* Define um limite para o box não espalhar na tela toda */
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(230, 192, 241, 0.5);
+    padding: 25px 15px;
+    border: 1px solid #f3e5f5;
+    text-align: center; /* ESTA LINHA centraliza a escrita H3 e o slider internamente */
+}
+
+.personalizados-frase {
+    display: block; /* Garante que ocupe a linha toda */
+    color: #be8dbe;
+    margin-bottom: 20px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.5rem;
+    margin-top: 18px;
+    /* text-align: center; -> Já herdado do pai #portfolio-personalizados */
+}
+
+/* Ajuste do Slider Interno */
+.personalizados-slider-container {
+    max-width: 400px;
+    margin: 0 auto; /* Centraliza o slider de fotos dentro do box branco */
+    position: relative;
+    display: block;
+    width: 100%;
+    z-index: 2;
+}
